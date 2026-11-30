@@ -1,0 +1,121 @@
+// ---------- S11: SASS (variables, mixins, anidación) ----------
+$fondo: #edebe6;
+$superficie: #f8f7f4;
+$tinta: #1c1d1f;
+$suave: #6b6a66;
+$linea: #cfccc4;
+$acento: #2a4dff;
+$peligro: #b3261e;
+$fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$radio: 4px;
+
+@mixin contenedor {
+  width: min(100% - 2rem, 1120px);
+  margin-inline: auto;
+}
+
+@mixin boton($bg: $tinta, $fg: $superficie) {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: $bg;
+  color: $fg;
+  border: 1px solid $tinta;
+  border-radius: $radio;
+  font: 600 0.95rem $fuente;
+  cursor: pointer;
+  text-decoration: none;
+  &:hover:not(:disabled) { background: $acento; border-color: $acento; color: #fff; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: $fondo;
+  color: $tinta;
+  font-family: $fuente;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.1rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid $acento; outline-offset: 2px; }
+
+.contenedor { @include contenedor; }
+.pagina { padding-block: 3rem; }
+.suave { color: $suave; }
+
+// ---------- Barra y pie ----------
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: $fondo;
+  border-bottom: 1px solid $linea;
+  &__in { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+  ul { display: flex; gap: 1.25rem; align-items: center; list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; font-weight: 500; &:hover, &.activo { color: $acento; } }
+}
+.marca { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; }
+.enlace { background: none; border: 0; padding: 0; font: inherit; font-weight: 500; cursor: pointer; &:hover { color: $acento; } }
+.pie { border-top: 1px solid $linea; margin-top: 4rem; padding-block: 1.5rem; color: $suave; font-size: 0.9rem; p { margin: 0; } }
+
+// ---------- Botones ----------
+.btn { @include boton; }
+.btn--sec { @include boton(transparent, $tinta); }
+.btn--peligro { @include boton(transparent, $peligro); border-color: $peligro; padding: 0.35rem 0.8rem; }
+
+// ---------- Catálogo ----------
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+  a { padding: 0.3rem 0.9rem; border: 1px solid $tinta; border-radius: 999px; text-decoration: none; font-size: 0.9rem;
+    &.activo { background: $tinta; color: $superficie; } } }
+.grilla { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { display: flex; flex-direction: column; background: $superficie; border: 1px solid $linea; border-radius: $radio; text-decoration: none; height: 100%;
+  &:hover { border-color: $tinta; }
+  &__img { aspect-ratio: 4 / 5; background: $linea; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  &__cuerpo { padding: 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+  &--agotado { opacity: 0.6; }
+  p { margin: 0; }
+}
+.precio { font-weight: 700; margin-top: auto; }
+.detalle { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  &__img { aspect-ratio: 4 / 5; background: $linea; border-radius: $radio; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  @media (max-width: 700px) { grid-template-columns: 1fr; } }
+
+// ---------- Formularios ----------
+.form { max-width: 440px; }
+.campo { margin-bottom: 1rem;
+  label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; font: inherit; background: $superficie; border: 1px solid $suave; border-radius: $radio; }
+  // clases que Angular agrega solas (S13)
+  input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: $peligro; }
+}
+.error { display: block; color: $peligro; font-size: 0.85rem; margin-top: 0.25rem; }
+.aviso { padding: 0.75rem 1rem; background: $superficie; border-left: 4px solid $acento; margin: 1rem 0;
+  &--error { border-left-color: $peligro; color: $peligro; } }
+
+// ---------- Admin ----------
+.subnav { display: flex; gap: 1rem; border-bottom: 1px solid $linea; margin-bottom: 2rem;
+  a { padding: 0.5rem 0; text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent;
+    &.activo { border-bottom-color: $acento; } } }
+.tabla-wrap { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; margin-top: 1.5rem;
+  th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid $linea; }
+  th { font-size: 0.9rem; color: $suave; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+// ---------- S16: avisos globales (errores de la API) ----------
+.avisos { position: fixed; right: 1rem; bottom: 1rem; display: grid; gap: 0.5rem; max-width: min(380px, calc(100vw - 2rem)); z-index: 50; }
+.aviso-flotante { display: flex; gap: 0.75rem; justify-content: space-between; align-items: flex-start; padding: 0.75rem 1rem; background: $superficie; border: 1px solid $linea; border-left: 4px solid $peligro; border-radius: $radio; box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  &--ok { border-left-color: $acento; } }
+
+// Miniaturas de producto (admin)
+.miniatura { width: 44px; height: 55px; object-fit: cover; border-radius: $radio; display: block; background: $linea;
+  &--grande { width: 96px; height: 120px; margin-top: 0.5rem; } }
